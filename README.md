@@ -15,14 +15,19 @@ covers the side nav, which is the only route to the button that uploads the Cord
 queue — markers and photos saved while offline are lost if a user cannot reach it. The usual
 "keep only the current and new version" tidy-up is unsafe until the legacy app is retired.
 
-## `avian-sunset.json` / `avian-sunset-staging.json`
+## `avian-sunset.json`
 
-Drives the in-app retirement notice in **Ceres AI (Legacy)** (the avian Cordova app). Production
-builds read `avian-sunset.json`; every other stage reads the `-staging` file, which is what QA drives
-during rehearsal. The production file is never edited to test something.
+Drives the in-app retirement notice in **Ceres AI (Legacy)** (the avian Cordova app). Edited by
+whoever runs the avian release.
 
-Edited by whoever runs the avian release. Deliberately separate from `avian.json`: the force-upgrade
-getter reads `production[]` without a guard, so a copy edit here must never be able to break it.
+Deliberately separate from `avian.json`: the force-upgrade getter reads `production[]` without a
+guard, so a copy edit here must never be able to break it.
+
+**Every stage reads this one file** — there is no staging copy, because a second file would have to
+repeat this one on every day except a rehearsal and nothing here would verify that it did. The
+consequence: **rehearse a phase flip before the notice is live in production.** Once it is live,
+every edit is visible to customers within the poll interval, so there is no safe surface left to
+test on.
 
 | Field | Meaning |
 |---|---|
