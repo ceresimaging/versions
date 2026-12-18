@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "phase": "reminder",
+  "phase": "final",
   "cutoffDate": "2027-01-26",
   "storeLinks": {
     "ios": "https://apps.apple.com/app/ceres-ai/id6498717566",
